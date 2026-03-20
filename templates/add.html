@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card shadow border-warning">
+    <div class="card-header bg-warning text-dark fw-bold">
+        <i class="bi bi-plus-circle"></i> เพิ่มประวัติการซ่อมใหม่
+    </div>
+    <div class="card-body">
+        <form method="POST">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">ทะเบียนรถ / ชื่อรถ <span class="text-danger">*</span></label>
+                    <input type="text" name="license_plate" class="form-control" required placeholder="เช่น 1กข 1234 กทม.">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">วันที่ซ่อม <span class="text-danger">*</span></label>
+                    <input type="date" name="service_date" class="form-control" required>
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label">รายการที่ซ่อม/เปลี่ยน <span class="text-danger">*</span></label>
+                <input type="text" name="service_item" class="form-control" required placeholder="เช่น เปลี่ยนน้ำมันเครื่อง, เปลี่ยนยางหน้า">
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">ระยะไมล์ปัจจุบัน (กม.) <span class="text-danger">*</span></label>
+                    <input type="number" name="mileage" class="form-control" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">ค่าใช้จ่ายรวม (บาท) <span class="text-danger">*</span></label>
+                    <input type="number" step="0.01" name="cost" class="form-control" required>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">ชื่ออู่ที่ทำ / หมายเหตุเพิ่มเติม</label>
+                <input type="text" name="shop_name" class="form-control" placeholder="เช่น อู่ช่างเอก, ใช้น้ำมันสังเคราะห์แท้">
+            </div>
+
+            <button type="submit" class="btn btn-success fw-bold"><i class="bi bi-save"></i> บันทึกข้อมูล</button>
+            <a href="/" class="btn btn-secondary">ยกเลิก</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

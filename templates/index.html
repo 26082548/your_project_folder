@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-journal-text"></i> ประวัติการซ่อมบำรุง</h2>
+    <a href="/add" class="btn btn-warning fw-bold"><i class="bi bi-plus-circle"></i> เพิ่มรายการซ่อม</a>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-8">
+        <form method="GET" action="/" class="d-flex">
+            <input type="text" name="search" class="form-control me-2" value="{{ search }}" placeholder="ค้นหารายการซ่อม หรือ ทะเบียนรถ...">
+            <button type="submit" class="btn btn-outline-warning">ค้นหา</button>
+            {% if search %}
+                <a href="/" class="btn btn-outline-secondary ms-2">ล้าง</a>
+            {% endif %}
+        </form>
+    </div>
+    <div class="col-md-4 text-end">
+        <div class="p-2 bg-dark border border-secondary rounded">
+            ยอดรวมค่าใช้จ่าย: <strong class="text-danger fs-5">{{ "{:,.2f}".format(total_cost) }} ฿</strong>
+        </div>
+    </div>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-dark table-hover table-bordered align-middle text-center">
+        <thead class="table-secondary text-dark">
+            <tr>
+                <th>วันที่ซ่อม</th>
+                <th>ทะเบียนรถ</th>
+                <th>รายการซ่อม</th>
+                <th>ระยะไมล์ (กม.)</th>
+                <th>อู่/หมายเหตุ</th>
+                <th>ราคา (บาท)</th>
+                <th>จัดการ</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for log in logs %}
+            <tr>
+                <td>{{ log.service_date }}</td>
+                <td class="fw-bold text-warning">{{ log.license_plate }}</td>
+                <td class="text-start">{{ log.service_item }}</td>
+                <td>{{ "{:,}".format(log.mileage) }}</td>
+                <td>{{ log.shop_name }}</td>
+                <td class="text-danger fw-bold">{{ "{:,.2f}".format(log.cost) }}</td>
+                <td>
+                    <a href="/edit/{{ log.id }}" class="btn btn-sm btn-primary"><i class="bi bi-pencil-square"></i></a>
+                    <a href="/delete/{{ log.id }}" class="btn btn-sm btn-danger" onclick="return confirm('คุณแน่ใจหรือไม่ที่จะลบรายการนี้?');"><i class="bi bi-trash"></i></a>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="7" class="text-center py-4 text-muted">ไม่พบข้อมูลการซ่อมบำรุง</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

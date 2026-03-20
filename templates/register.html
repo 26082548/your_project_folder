@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card shadow-lg mt-5">
+            <div class="card-header bg-secondary text-white text-center">
+                <h4><i class="bi bi-person-plus"></i> สมัครสมาชิก</h4>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">ตั้งชื่อ Username</label>
+                        <input type="text" name="username" class="form-control" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label">ตั้งรหัสผ่าน Password</label>
+                        <input type="password" name="password" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-secondary w-100 fw-bold">สมัครเลย!</button>
+                </form>
+                <div class="text-center mt-3">
+                    <a href="/login" class="text-decoration-none text-light">กลับไปหน้าเข้าสู่ระบบ</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
